@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Portfolio | นางสาววิศรุตา วิทโยภาส — คณะบริหารธุรกิจ มหาวิทยาลัยเกษตรศาสตร์</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Prompt Google Font for Thai & English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration with Blue-White Palette & Prompt Font -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            prompt: ['Prompt', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#172554',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(29, 78, 216, 0.12)',
+            card: '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid background pattern for clean modern look */
+    .bg-grid-blue {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    }
+
+    /* Smooth reveal transition */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-brand-100 transition-shadow duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo / Name -->
+        <a href="#home" class="flex items-center gap-2.5 group rounded-xl focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-700 to-brand-500 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            W
+          </div>
+          <div class="leading-tight">
+            <span class="block font-bold text-brand-900 text-base sm:text-lg">วิศรุตา วิทโยภาส</span>
+            <span class="block text-xs text-brand-600 font-medium">Business Admin • KU</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="เมนูหลัก">
+          <a href="#home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition-colors">หน้าแรก</a>
+          <a href="#about" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition-colors">แนะนำตัว</a>
+          <a href="#projects" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition-colors">ผลงาน</a>
+          <a href="#activities" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-brand-700 hover:bg-brand-50 transition-colors">กิจกรรม</a>
+        </nav>
+
+        <!-- Action Button (GitHub / Portfolio Link) + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="https://github.com/wisaruta-portfolio-demo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-medium shadow-sm transition-all hover:shadow"
+          >
+            <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 focus:outline-none"
+            aria-label="เปิดหรือปิดเมนู"
+            aria-expanded="false"
+          >
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-1 border-t border-brand-50">
+        <div class="flex flex-col space-y-1">
+          <a href="#home" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">หน้าแรก</a>
+          <a href="#about" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">แนะนำตัว</a>
+          <a href="#projects" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">ผลงาน</a>
+          <a href="#activities" class="mobile-nav-link px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-700">กิจกรรม</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. หน้าแรก (HOME / HERO) ==================== -->
+    <section id="home" class="relative bg-grid-blue pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-brand-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Hero Left Column -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+              <span>E-Portfolio • TCAS Admission</span>
+            </div>
+
+            <div class="space-y-2">
+              <p class="text-sm sm:text-base font-medium text-brand-600">
+                สวัสดีค่ะ ยินดีต้อนรับสู่แฟ้มสะสมผลงานของ
+              </p>
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+                นางสาววิศรุตา <span class="text-brand-700">วิทโยภาส</span>
+              </h1>
+              <p class="text-base sm:text-lg font-medium text-slate-600 pt-1">
+                นักเรียนชั้นมัธยมศึกษาปีที่ 6 แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์ โรงเรียนธัญรัตน์
+              </p>
+            </div>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+              ผู้สมัครเข้าศึกษาต่อระดับปริญญาตรี <strong class="text-brand-800 font-semibold">คณะบริหารธุรกิจ มหาวิทยาลัยเกษตรศาสตร์</strong> มุ่งมั่นผสานทักษะการวิเคราะห์เชิงปริมาณและตรรกะจากสายวิทย์–คณิต เข้ากับกลยุทธ์ทางธุรกิจ การตลาดดิจิทัล และการบริหารจัดการยุคใหม่
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm sm:text-base font-medium shadow-soft transition-all"
+              >
+                <span>ดูผลงานทั้งหมด</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <a
+                href="#about"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-sm sm:text-base font-medium transition-colors"
+              >
+                <span>รู้จักฉันมากขึ้น</span>
+              </a>
+              <a
+                href="https://github.com/wisaruta-portfolio-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-800 text-sm font-medium transition-colors"
+              >
+                <span>เปิดดู GitHub</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- Quick Highlights Strip -->
+            <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4 max-w-xl mx-auto lg:mx-0">
+              <div class="p-3 sm:p-4 rounded-2xl bg-white border border-brand-100 shadow-card text-center lg:text-left">
+                <span class="block text-lg sm:text-xl font-bold text-brand-700">ม.6</span>
+                <span class="block text-xs text-slate-500 mt-0.5">วิทย์–คณิต</span>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-white border border-brand-100 shadow-card text-center lg:text-left">
+                <span class="block text-lg sm:text-xl font-bold text-brand-700">ธัญรัตน์</span>
+                <span class="block text-xs text-slate-500 mt-0.5">โรงเรียนต้นสังกัด</span>
+              </div>
+              <div class="p-3 sm:p-4 rounded-2xl bg-white border border-brand-100 shadow-card text-center lg:text-left">
+                <span class="block text-lg sm:text-xl font-bold text-brand-700">KU BUS</span>
+                <span class="block text-xs text-slate-500 mt-0.5">บริหารธุรกิจ มก.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Column: Profile Card -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-sm sm:max-w-md bg-white rounded-3xl border border-brand-100 shadow-soft p-5 sm:p-6">
+              <!-- Decorative Top Badge -->
+              <div class="flex items-center justify-between mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-medium">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  </svg>
+                  <span>เป้าหมาย: บริหารธุรกิจ มก.</span>
+                </span>
+                <span class="text-xs font-medium text-slate-400">2026</span>
+              </div>
+
+              <!-- Student Avatar / Placeholder Image with Fallback -->
+              <div class="relative aspect-[4/4] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-brand-100 via-brand-50 to-white border border-brand-100 flex items-center justify-center">
+                <img
+                  src="https://placehold.co/600x600/eff6ff/1d4ed8?text=Wisaruta+Withayophas%0A%E0%B8%A7%E0%B8%B4%E0%B8%A8%E0%B8%A3%E0%B8%B8%E0%B8%95%E0%B8%B2+%E0%B8%A7%E0%B8%B4%E0%B8%97%E0%B8%A2%E0%B8%B8%E0%B9%82%E0%B8%A0%E0%B8%B2%E0%B8%AA"
+                  alt="รูปภาพตัวอย่าง นางสาววิศรุตา วิทโยภาส"
+                  onerror="this.onerror=null; this.src='https://placehold.co/600x600/dbeafe/1e3a8a?text=E-Portfolio+Photo';"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Profile Summary Caption -->
+              <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                <div>
+                  <p class="font-semibold text-slate-900 text-sm sm:text-base">วิศรุตา วิทโยภาส</p>
+                  <p class="text-xs text-slate-500">ม.6 วิทย์–คณิต • โรงเรียนธัญรัตน์</p>
+                </div>
+                <span class="px-3 py-1.5 rounded-xl bg-brand-700 text-white text-xs font-medium shrink-0">
+                  คณะบริหารธุรกิจ
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. แนะนำตัว (ABOUT ME) ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-16 reveal-item">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs sm:text-sm font-semibold mb-3">
+            ABOUT ME
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+            แนะนำตัวและแรงบันดาลใจสู่รั้วนนทรี
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600">
+            การนำรากฐานการคิดวิเคราะห์อย่างเป็นระบบจากสายวิทย์–คณิต มาต่อยอดสู่การบริหารธุรกิจอย่างสร้างสรรค์และยั่งยืน
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narrative Column -->
+          <div class="lg:col-span-7 space-y-5 reveal-item">
+            <div class="p-6 sm:p-8 rounded-2xl bg-brand-50/50 border border-brand-100 space-y-4">
+              <h3 class="text-lg sm:text-xl font-bold text-brand-900">
+                จากห้องเรียนวิทย์–คณิต สู่โลกของการบริหารจัดการสมัยใหม่
+              </h3>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                ดิฉัน <strong class="text-slate-900">นางสาววิศรุตา วิทโยภาส</strong> กำลังศึกษาอยู่ชั้นมัธยมศึกษาปีที่ 6 แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์ ณ <strong class="text-slate-900">โรงเรียนธัญรัตน์</strong> การเรียนรู้ในสายวิทย์–คณิตช่วยให้ดิฉันฝึกฝนการตั้งสมมติฐาน การอ่านข้อมูลเชิงตัวเลข และการแก้ปัญหาอย่างมีขั้นตอน ซึ่งเป็นทักษะสำคัญอย่างยิ่งในการตัดสินใจทางธุรกิจในยุคดิจิทัล
+              </p>
+              <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                เมื่อได้มีโอกาสทำโครงงานกลุ่ม กิจกรรมขายของระดมทุน และการวิเคราะห์พฤติกรรมผู้บริโภค ดิฉันพบว่าตนเองหลงใหลในกระบวนการวางแผนกลยุทธ์ การสื่อสารคุณค่าของสินค้า และการทำงานร่วมกับผู้คน จึงตั้งเป้าหมายแน่วแน่ที่จะเข้าศึกษาต่อใน <strong class="text-brand-800">คณะบริหารธุรกิจ มหาวิทยาลัยเกษตรศาสตร์</strong> เพื่อพัฒนาศักยภาพด้านการจัดการ การตลาด และการเป็นผู้ประกอบการอย่างมืออาชีพ
+              </p>
+            </div>
+
+            <!-- Core Strengths / Skills -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm mb-3">
+                  01
+                </div>
+                <h4 class="font-semibold text-slate-900 text-base">การวิเคราะห์ข้อมูลและตัวเลข</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  ถนัดการสำรวจข้อมูล ทำตารางสรุปยอดขาย ต้นทุน และเปรียบเทียบแนวโน้มเพื่อประกอบการตัดสินใจ
+                </p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-card">
+                <div class="w-9 h-9 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-sm mb-3">
+                  02
+                </div>
+                <h4 class="font-semibold text-slate-900 text-base">การทำงานเป็นทีมและการสื่อสาร</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                  ประสานงานแบ่งหน้าที่ในทีมโครงงานและกิจกรรมโรงเรียนได้อย่างราบรื่น พร้อมนำเสนอไอเดียอย่างชัดเจน
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Academic & Target Info Card -->
+          <div class="lg:col-span-5 space-y-5 reveal-item">
+            <div class="p-6 sm:p-7 rounded-2xl bg-white border border-brand-100 shadow-soft space-y-5">
+              <h3 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">
+                ข้อมูลการศึกษาและเป้าหมาย
+              </h3>
+
+              <dl class="space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-medium text-slate-400 uppercase tracking-wider">ชื่อ–นามสกุล</dt>
+                  <dd class="text-slate-900 font-semibold mt-0.5">นางสาววิศรุตา วิทโยภาส</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-medium text-slate-400 uppercase tracking-wider">ระดับชั้นและแผนการเรียน</dt>
+                  <dd class="text-slate-800 font-medium mt-0.5">มัธยมศึกษาปีที่ 6 • แผนการเรียนวิทยาศาสตร์–คณิตศาสตร์</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-medium text-slate-400 uppercase tracking-wider">สถานศึกษาปัจจุบัน</dt>
+                  <dd class="text-slate-800 font-medium mt-0.5">โรงเรียนธัญรัตน์ จังหวัดปทุมธานี</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-medium text-slate-400 uppercase tracking-wider">คณะและมหาวิทยาลัยที่มุ่งมั่น</dt>
+                  <dd class="text-brand-700 font-semibold mt-0.5">คณะบริหารธุรกิจ มหาวิทยาลัยเกษตรศาสตร์</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-medium text-slate-400 uppercase tracking-wider">ความสนใจด้านบริหารธุรกิจ</dt>
+                  <dd class="flex flex-wrap gap-1.5 mt-1.5">
+                    <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-medium">การตลาด (Marketing)</span>
+                    <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-medium">การจัดการ (Management)</span>
+                    <span class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 text-xs font-medium">การเป็นผู้ประกอบการ</span>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. ผลงาน (PROJECTS / PORTFOLIO) ==================== -->
+    <section id="projects" class="py-16 sm:py-24 bg-brand-50/40 border-y border-brand-100/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12 reveal-item">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-brand-100 text-brand-800 text-xs sm:text-sm font-semibold mb-3">
+              PORTFOLIO & PROJECTS
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+              ผลงานและโครงงานเด่น
+            </h2>
+            <p class="mt-2 text-sm sm:text-base text-slate-600 max-w-2xl">
+              รวบรวมผลงานด้านการวิเคราะห์ข้อมูล การวางแผนธุรกิจขนาดย่อม และโครงงานที่สะท้อนทักษะการคิดเชิงระบบ
+            </p>
+          </div>
+
+          <!-- Interactive Category Filter Buttons -->
+          <div id="project-filters" class="flex flex-wrap gap-2" role="group" aria-label="ตัวกรองหมวดหมู่ผลงาน">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-brand-700 text-white shadow-sm transition-all"
+            >
+              ทั้งหมด
+            </button>
+            <button
+              type="button"
+              data-filter="business"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-brand-200 hover:bg-brand-50 transition-all"
+            >
+              ธุรกิจและการตลาด
+            </button>
+            <button
+              type="button"
+              data-filter="analytics"
+              class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-slate-700 border border-brand-200 hover:bg-brand-50 transition-all"
+            >
+              ข้อมูลและโครงงาน
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid (Populated & Filtered via JavaScript) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Cards rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. กิจกรรม (ACTIVITIES) ==================== -->
+    <section id="activities" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-2xl mx-auto text-center mb-12 sm:mb-16 reveal-item">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-brand-50 text-brand-700 text-xs sm:text-sm font-semibold mb-3">
+            ACTIVITIES & LEADERSHIP
+          </span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+            กิจกรรมและการมีส่วนร่วม
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-600">
+            ประสบการณ์การทำงานร่วมกับผู้อื่น การเป็นผู้นำ และจิตอาสาในโรงเรียนธัญรัตน์และชุมชน
+          </p>
+        </div>
+
+        <!-- Activities Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Activity 1 -->
+          <article class="reveal-item p-6 rounded-2xl bg-white border border-brand-100 shadow-card hover:border-brand-300 hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+                  ความเป็นผู้นำ
+                </span>
+                <span class="text-xs text-slate-400 font-medium">ม.5 – ม.6</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">
+                คณะกรรมการดำเนินงานกิจกรรมวันวิชาการและตลาดนัดนักเรียน
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                รับผิดชอบการวางผังบูธ จัดสรรพื้นที่ และประสานงานระหว่างผู้ขายกับฝ่ายประชาสัมพันธ์ของโรงเรียนธัญรัตน์ ช่วยให้การจัดงานเป็นไปด้วยความเรียบร้อยและดึงดูดผู้เข้าร่วมงานจำนวนมาก
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brand-700 font-medium">
+              <span>โรงเรียนธัญรัตน์</span>
+              <span>Team Coordination</span>
+            </div>
+          </article>
+
+          <!-- Activity 2 -->
+          <article class="reveal-item p-6 rounded-2xl bg-white border border-brand-100 shadow-card hover:border-brand-300 hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+                  การทำงานเป็นทีม
+                </span>
+                <span class="text-xs text-slate-400 font-medium">ม.5</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">
+                กิจกรรมติวเพื่อนและแลกเปลี่ยนเรียนรู้คณิตศาสตร์–วิทยาศาสตร์
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ร่วมจัดกลุ่มทบทวนเนื้อหาและสรุปสูตรสำคัญให้เพื่อนร่วมชั้นก่อนสอบกลางภาคและปลายภาค ฝึกทักษะการอธิบายแนวคิดที่ซับซ้อนให้เข้าใจง่ายและเป็นระบบ
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brand-700 font-medium">
+              <span>แผนการเรียนวิทย์–คณิต</span>
+              <span>Peer Mentoring</span>
+            </div>
+          </article>
+
+          <!-- Activity 3 -->
+          <article class="reveal-item p-6 rounded-2xl bg-white border border-brand-100 shadow-card hover:border-brand-300 hover:shadow-soft transition-all flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+                  จิตอาสาและสังคม
+                </span>
+                <span class="text-xs text-slate-400 font-medium">ม.4 – ม.6</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">
+                จิตอาสาอนุรักษ์สิ่งแวดล้อมและแยกขยะอย่างยั่งยืนในชุมชน
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                ร่วมรณรงค์การคัดแยกขยะรีไซเคิลและลดการใช้พลาสติกแบบใช้ครั้งเดียวทิ้งในโรงเรียนและชุมชนใกล้เคียง สะท้อนแนวคิดการทำธุรกิจที่คำนึงถึงสิ่งแวดล้อม (Sustainability)
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-brand-700 font-medium">
+              <span>กิจกรรมบำเพ็ญประโยชน์</span>
+              <span>Community & ESG</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER FOR PUBLIC PUBLISHING ==================== -->
+  <footer class="bg-brand-950 text-white pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-brand-800/80">
+        <!-- Brand & Purpose -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-brand-600 text-white flex items-center justify-center font-bold">
+              W
+            </div>
+            <span class="font-bold text-lg tracking-wide">วิศรุตา วิทโยภาส</span>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-200/90 leading-relaxed">
+            เว็บไซต์ E-Portfolio เพื่อใช้ประกอบการพิจารณาเข้าศึกษาต่อระดับปริญญาตรี คณะบริหารธุรกิจ มหาวิทยาลัยเกษตรศาสตร์ เผยแพร่เพื่อสาธารณะอย่างเหมาะสม
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-sm font-semibold text-white">เมนูนำทาง</h3>
+          <ul class="space-y-2 text-xs sm:text-sm text-brand-200/80">
+            <li><a href="#home" class="hover:text-white transition-colors">หน้าแรก</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">แนะนำตัว</a></li>
+            <li><a href="#projects" class="hover:text-white transition-colors">ผลงาน</a></li>
+            <li><a href="#activities" class="hover:text-white transition-colors">กิจกรรม</a></li>
+          </ul>
+        </div>
+
+        <!-- Public Contact Info (Placeholder Suitable for Public Publishing) -->
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-sm font-semibold text-white">ข้อมูลติดต่อ (สำหรับเผยแพร่สาธารณะ)</h3>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-brand-200/85">
+            <li class="flex items-center justify-between gap-2 bg-brand-900/70 px-3.5 py-2 rounded-xl border border-brand-800">
+              <span class="truncate">อีเมล: <strong class="text-white font-normal">wisaruta.portfolio@example.com</strong></span>
+              <button
+                type="button"
+                onclick="copyContactText('wisaruta.portfolio@example.com')"
+                class="text-xs px-2.5 py-1 rounded-md bg-brand-700 hover:bg-brand-600 text-white shrink-0 transition-colors"
+              >
+                คัดลอก
+              </button>
+            </li>
+            <li class="text-brand-200/80 px-1">
+              โรงเรียนธัญรัตน์ • ต.ลำผักกูด อ.ธัญบุรี จ.ปทุมธานี
+            </li>
+            <li class="px-1">
+              <a
+                href="https://github.com/wisaruta-portfolio-demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-brand-300 hover:text-white underline underline-offset-4"
+              >
+                <span>github.com/wisaruta-portfolio-demo</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright & Disclaimer -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-brand-300/80">
+        <p>© 2026 นางสาววิศรุตา วิทโยภาส • E-Portfolio เพื่อการสมัครศึกษาต่อ</p>
+        <p>ข้อมูลติดต่อส่วนตัวบางส่วนใช้ข้อมูลตัวอย่างเพื่อความปลอดภัยในการเผยแพร่สาธารณะ</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div
+    id="project-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-brand-100 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-brand-50 border-b border-brand-100 flex items-center justify-between">
+        <span id="modal-category" class="text-xs font-semibold px-3 py-1 rounded-full bg-brand-700 text-white">หมวดหมู่</span>
+        <button
+          id="close-modal-btn"
+          type="button"
+          class="p-1.5 rounded-lg text-slate-500 hover:bg-brand-100 hover:text-slate-800 transition-colors"
+          aria-label="ปิดหน้าต่างรายละเอียด"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <h3 id="modal-title" class="text-xl font-bold text-slate-900"></h3>
+        <p id="modal-description" class="text-sm text-slate-600 leading-relaxed"></p>
+        <div id="modal-highlights" class="p-4 rounded-xl bg-brand-50/60 border border-brand-100 text-xs sm:text-sm text-slate-700 space-y-1.5"></div>
+        <div class="pt-2 flex flex-wrap items-center justify-end gap-3">
+          <button
+            id="modal-secondary-close"
+            type="button"
+            class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 text-sm font-medium hover:bg-slate-50 transition-colors"
+          >
+            ปิดหน้าต่าง
+          </button>
+          <a
+            id="modal-external-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-medium transition-colors"
+          >
+            <span>เปิดลิงก์ผลงาน</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION BOX (NO alert()) ==================== -->
+  <div
+    id="toast-box"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-brand-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-brand-700"
+    role="status"
+    aria-live="polite"
+  >
+    <svg class="w-4 h-4 text-brand-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">คัดลอกเรียบร้อยแล้ว</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    /**
+     * Portfolio project data tailored to a Science-Math student
+     * applying to Faculty of Business Administration, Kasetsart University.
+     */
+    const portfolioProjects = [
+      {
+        id: 'proj-1',
+        title: 'แผนธุรกิจขนาดย่อม "Thanya Sip & Crunch" ในงานโรงเรียน',
+        category: 'business',
+        categoryLabel: 'ธุรกิจและการตลาด',
+        year: '2025',
+        summary: 'วางแผนต้นทุน การตั้งราคา การจัดโปรโมชัน และสรุปกำไรขาดทุนจากการจำหน่ายเครื่องดื่มและของว่างในกิจกรรมโรงเรียนธัญรัตน์',
+        details: 'จัดทำตารางคำนวณต้นทุนวัตถุดิบต่อหน่วย (Unit Cost) จุดคุ้มทุน และทดลองจัดชุดเซตจับคู่เมนูเพื่อเพิ่มยอดซื้อต่อบิล พร้อมเก็บผลตอบรับจากผู้ซื้อจริงเพื่อปรับปรุงสูตรและแพ็กเกจ',
+        link: 'https://github.com/wisaruta-portfolio-demo/thanya-business-plan'
+      },
+      {
+        id: 'proj-2',
+        title: 'การสำรวจพฤติกรรมการเลือกซื้อสินค้าผ่านโซเชียลมีเดียของวัยรุ่น',
+        category: 'analytics',
+        categoryLabel: 'ข้อมูลและโครงงาน',
+        year: '2025',
+        summary: 'ออกแบบแบบสอบถาม วิเคราะห์สัดส่วนข้อมูล และสรุปปัจจัยที่มีผลต่อการตัดสินใจซื้อของนักเรียนระดับมัธยมศึกษา',
+        details: 'ใช้หลักการสุ่มตัวอย่างและสถิติพื้นฐานจากแผนการเรียนวิทย์–คณิตในการสรุปผลข้อมูล นำเสนอเป็นแผนภูมิที่อ่านง่าย เพื่อชี้ให้เห็นว่าคอนเทนต์รีวิวและความน่าเชื่อถือของผู้ขายมีผลต่อการตัดสินใจอย่างไร',
+        link: 'https://github.com/wisaruta-portfolio-demo/consumer-behavior-survey'
+      },
+      {
+        id: 'proj-3',
+        title: 'แคมเปญประชาสัมพันธ์กิจกรรมรักษ์โลกในโรงเรียน',
+        category: 'business',
+        categoryLabel: 'ธุรกิจและการตลาด',
+        year: '2024',
+        summary: 'ออกแบบข้อความสื่อสาร (Key Message) และโปสเตอร์รณรงค์การลดขยะพลาสติกโดยใช้หลักการสื่อสารการตลาดแบบเข้าถึงง่าย',
+        details: 'กำหนดกลุ่มเป้าหมายชัดเจน แบ่งการสื่อสารเป็นช่วงก่อนเริ่มงาน ระหว่างงาน และสรุปผลสำเร็จ พร้อมวัดผลจากจำนวนผู้เข้าร่วมกิจกรรมและการมีส่วนร่วมในชั้นเรียน',
+        link: 'https://github.com/wisaruta-portfolio-demo/green-campus-campaign'
+      },
+      {
+        id: 'proj-4',
+        title: 'แบบจำลองคำนวณงบประมาณและตารางออมเงินเพื่อเป้าหมาย',
+        category: 'analytics',
+        categoryLabel: 'ข้อมูลและโครงงาน',
+        year: '2024',
+        summary: 'สร้างตารางคำนวณรายรับ–รายจ่ายและแผนการออมเงินระยะสั้น–กลาง โดยประยุกต์ตรรกะคณิตศาสตร์และการวางแผนการเงินเบื้องต้น',
+        details: 'ช่วยเปรียบเทียบระยะเวลาบรรลุเป้าหมายเมื่อปรับลดค่าใช้จ่ายที่ไม่จำเป็น ทำให้เห็นภาพรวมการจัดสรรเงินอย่างมีวินัยและเป็นรูปธรรม',
+        link: 'https://github.com/wisaruta-portfolio-demo/smart-budget-planner'
+      }
+    ];
+
+    /**
+     * Renders project cards into #projects-grid based on selected filter.
+     * @param {string} filter - 'all' | 'business' | 'analytics'
+     */
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all'
+        ? portfolioProjects
+        : portfolioProjects.filter((item) => item.category === filter);
+
+      grid.innerHTML = filtered.map((project) => `
+        <article class="bg-white rounded-2xl border border-brand-100 shadow-card hover:border-brand-300 hover:shadow-soft transition-all p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-700 text-xs font-semibold">
+                ${escapeHtml(project.categoryLabel)}
+              </span>
+              <span class="text-xs text-slate-400 font-medium">${escapeHtml(project.year)}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2 leading-snug">
+              ${escapeHtml(project.title)}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${escapeHtml(project.summary)}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openProjectModal('${escapeHtml(project.id)}')"
+              class="text-xs sm:text-sm font-semibold text-brand-700 hover:text-brand-900 inline-flex items-center gap-1 transition-colors"
+            >
+              <span>ดูรายละเอียด</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <a
+              href="${escapeHtml(project.link)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-medium transition-colors"
+            >
+              <span>ลิงก์ผลงาน</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /**
+     * Escapes special HTML characters to prevent XSS when injecting dynamic strings.
+     * @param {string} str
+     * @returns {string}
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Opens the modal displaying full project details.
+     * @param {string} projectId
+     */
+    function openProjectModal(projectId) {
+      const project = portfolioProjects.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const modal = document.getElementById('project-modal');
+      document.getElementById('modal-category').textContent = `${project.categoryLabel} • ${project.year}`;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-description').textContent = project.summary;
+      document.getElementById('modal-highlights').innerHTML = `
+        <p class="font-semibold text-brand-900">สาระสำคัญและการประยุกต์ใช้:</p>
+        <p>${escapeHtml(project.details)}</p>
+      `;
+      document.getElementById('modal-external-link').href = project.link;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * Closes the project modal.
+     */
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Shows a brief non-blocking toast message instead of alert().
+     * @param {string} message
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast-box');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    /**
+     * Copies contact text safely using execCommand fallback for iframe compatibility.
+     * @param {string} text
+     */
+    function copyContactText(text) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('คัดลอกอีเมลตัวอย่างเรียบร้อยแล้ว');
+      } catch (err) {
+        showToast('ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคัดลอกด้วยตนเอง');
+      }
+    }
+
+    /**
+     * Initializes mobile navigation toggle, filter buttons, modal events, and scroll reveal.
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial render of all projects
+      renderProjects('all');
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', String(!isExpanded));
+          mobileMenu.classList.toggle('hidden');
+          iconOpen.classList.toggle('hidden');
+          iconClose.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+            iconOpen.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // Project category filter buttons
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove('active', 'bg-brand-700', 'text-white', 'shadow-sm');
+            b.classList.add('bg-white', 'text-slate-700', 'border', 'border-brand-200');
+          });
+          btn.classList.add('active', 'bg-brand-700', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-brand-200');
+
+          const selectedFilter = btn.getAttribute('data-filter') || 'all';
+          renderProjects(selectedFilter);
+        });
+      });
+
+      // Modal close triggers
+      const modal = document.getElementById('project-modal');
+      document.getElementById('close-modal-btn')?.addEventListener('click', closeProjectModal);
+      document.getElementById('modal-secondary-close')?.addEventListener('click', closeProjectModal);
+      modal?.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      // IntersectionObserver for smooth reveal animations
+      const revealElements = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+</body>
+</html>
